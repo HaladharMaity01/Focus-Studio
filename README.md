@@ -31,6 +31,31 @@ Here are links to the core architecture components:
 
 ---
 
+## 🏗️ Project Architecture
+
+A high-level overview of how Focus Studio is structured and how the pieces interact.
+
+- **Client (Frontend)**: Next.js App Router powering the UI under the `app/` directory. UI components live in `components/` and `components/ui/` for shared primitives.
+- **Server / API**: Route handlers using the Next.js `app/api` routes (see `app/api/*/route.ts`) for auth, tasks, stats, and settings.
+- **Database & ORM**: PostgreSQL managed with Drizzle ORM. Schema definitions are in `lib/db/schema.ts` and the DB client is configured in `lib/db/index.ts`.
+- **Authentication**: Better Auth integration via `lib/auth.ts` and `lib/auth-client.ts` for server- and client-side session handling.
+- **Background & Utilities**: Reusable helpers and utilities are in `lib/` (e.g., `utils.ts`) and small scripts live in `scratch/`.
+
+## 📁 Folder View
+
+A quick map of the repository layout and purpose for each top-level folder/file.
+
+- `app/`: Next.js application routes and pages (primary UI). Contains sub-pages like `focus/`, `tasks/`, `stats/`, and `settings/`.
+- `components/`: Reusable React components and UI primitives used across pages (e.g., `auth-form.tsx`, `progress-circle.tsx`).
+- `components/ui/`: Small, generic UI building blocks (buttons, inputs, cards, labels).
+- `lib/`: Server and client helpers, auth logic, database client, and utility functions.
+- `lib/db/`: Drizzle schema and DB index for migrations and queries.
+- `public/`: Static assets served by Next.js (icons, images, static files).
+- `app/api/`: Serverless route handlers grouped by feature (auth, settings, stats, tasks).
+- `scratch/`: Experimental scripts and tests (non-production helpers).
+- `drizzle.config.ts`: Drizzle ORM configuration and migration settings.
+- `package.json`, `tsconfig.json`, `next.config.mjs`: Project configuration and build settings.
+
 ## ✨ Features
 
 ### 1. Interactive Dashboard
